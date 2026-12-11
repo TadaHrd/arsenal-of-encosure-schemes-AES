@@ -15,3 +15,4 @@
 11. [ABCDEFGH Encosure Scheme (AbcES)](abcdefgh%20encosure%20scheme)
 12. [Christmas Encosure Scheme (ChES)](christmas%20encosure%20scheme)
 13. [Shuffle Encosure Scheme (SES)](shuffle%20encosure%20scheme)
+14. [Amebyte Encosure Scheme (EAS)](amebyte%20encosure%20scheme)
