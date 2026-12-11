@@ -16,6 +16,8 @@ To turn a byte into an EES character:
 1. Split it into nibbles
 2. Convert each nibble into a randomly selected emoji in a row using the table below
 
+> Note that all selected emojis are 2 UTF16 characters long.
+
 Nibble to emojis table:
 
 | Bits | Emojis              |
