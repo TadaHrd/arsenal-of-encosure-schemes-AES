@@ -11,7 +11,7 @@ function christmas_encode(input) {
     let ret = "";
     for (let val of data) {
         let top4bits = val >> 4;
-        
+
         let emoji1, emoji2;
         switch (top4bits) {
             case 0b0000: break;
@@ -40,7 +40,7 @@ function christmas_encode(input) {
                 curr += bit == 0 ? "🎁" : "🥔";
             }
         }
-        
+
         if (emoji1) {
             let index = Math.floor(rand(curr.length - 1) / 2) * 2;
             curr = curr.slice(0, index) + emoji1 + curr.slice(index);
@@ -50,7 +50,7 @@ function christmas_encode(input) {
             let arr = curr.match(/(\P{Mark}\p{Mark}*|\p{Emoji_Presentation}|\p{Emoji}\uFE0F|\p{Emoji_Modifier_Base}|\p{Emoji_Component}|\p{Emoji_Modifier})/gu) || [];
             curr = arr.slice(0, index).join("") + emoji2 + arr.slice(index).join("");
         }
-        
+
         ret += curr + "🎄";
     }
 
@@ -60,11 +60,14 @@ function christmas_encode(input) {
 function christmas_decode(text, return_string) {
     let ret = [];
 
+    text = text.trim();
+    if (text.length == 0) return return_string ? "" : [];
+
     let curr = 0, currBit = 7, emojis = "";
 
     function getCurr() {
         curr >>= currBit + 1;
-        
+
         if (emojis == "❄️") curr += 0b01000000;
         else if (emojis == "⛄") curr += 0b01010000;
         else if (emojis == "🔔") curr += 0b01100000;
@@ -104,7 +107,7 @@ function christmas_decode(text, return_string) {
     }
 
     ret.push(getCurr());
-    
+
     if (return_string)
         return textDecoder.decode(new Uint8Array(ret));
 

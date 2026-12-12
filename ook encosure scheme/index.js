@@ -69,7 +69,10 @@ function ook_encode(input, sep = "\n") {
 function ook_decode(text, return_string) {
     let ret = [];
 
-    let text_split = text.trim().split(ook_sep_regex);
+    text = text.trim();
+    if (text.length == 0) return return_string ? "" : [];
+
+    let text_split = text.split(ook_sep_regex);
 
     for (let i = 0; i < text_split.length; i++) {
         let v0 = text_split[i];

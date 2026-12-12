@@ -86,7 +86,10 @@ function escaped_double_anyway_decode(input, sep) {
 function double_anyway_decode(text, return_string) {
     let ret = [];
 
-    for (let line of text.trim().split(double_anyway_sep_regex)) {
+    text = text.trim();
+    if (text.length == 0) return return_string ? "" : [];
+
+    for (let line of text.split(double_anyway_sep_regex)) {
         line = line.replace(/\\\*/g, "");
 
         let words = line.split(/ /g);

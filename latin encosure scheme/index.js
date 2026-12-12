@@ -545,6 +545,7 @@ function latin_decode(text, return_string) {
     let ret = [];
 
     text = text.trim().replace(".", "").toLowerCase();
+    if (text.length == 0) return return_string ? "" : [];
 
     for (let val of text.split(latin_sep_regex)) {
         ret.push(latinTable[val]);
